@@ -1,0 +1,208 @@
+.image-slider-section {
+    width: 100%;
+  }
+  
+  .image-slider {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+  }
+  
+  .slider-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  
+  .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .slide.active {
+    opacity: 1;
+  }
+  
+  .slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0.5) 100%
+    );
+  }
+  
+  .slide-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 900px; /* Increased max-width for longer titles */
+    padding: 0 2rem;
+  }
+  
+  .slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; /* Adjusted font size */
+    margin-bottom: 1rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUp 0.8s ease 0.5s forwards;
+    line-height: 1.1; /* Tighter line height */
+    white-space: nowrap; /* Prevent text wrapping */
+  }
+  
+  .slide-description {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUp 0.8s ease 0.7s forwards;
+  }
+  
+  .slide.active .btn-primary {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUp 0.8s ease 0.9s forwards;
+  }
+  
+  @keyframes slideUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Navigation Arrows */
+  .slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+  
+  .slider-arrow:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  
+  .slider-arrow.prev {
+    left: 2rem;
+  }
+  
+  .slider-arrow.next {
+    right: 2rem;
+  }
+  
+  /* Loading Dots */
+  .slider-dots {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1rem;
+    z-index: 3;
+  }
+  
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .dot.active {
+    background: white;
+    transform: scale(1.2);
+  }
+  
+  /* Responsive adjustments for single-line titles */
+  @media (max-width: 1200px) {
+    .slide-title {
+      font-size: 2.8rem; /* Slightly smaller on large screens */
+    }
+  }
+  
+  @media (max-width: 1024px) {
+    .slide-title {
+      font-size: 2.5rem; /* Smaller on tablets */
+      white-space: normal; /* Allow wrapping on smaller screens */
+      line-height: 1.2;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .image-slider {
+      height: 60vh;
+    }
+    
+    .slide-title {
+      font-size: 2rem; /* Smaller on mobile */
+      white-space: normal; /* Allow wrapping on mobile */
+      line-height: 1.3;
+    }
+    
+    .slide-description {
+      font-size: 1.1rem;
+    }
+    
+    .slider-arrow {
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+    }
+    
+    .slider-arrow.prev {
+      left: 1rem;
+    }
+    
+    .slider-arrow.next {
+      right: 1rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .slide-title {
+      font-size: 1.8rem; /* Even smaller on very small screens */
+      line-height: 1.2;
+    }
+    
+    .slide-content {
+      padding: 0 1.5rem;
+      max-width: 100%;
+    }
+  }
